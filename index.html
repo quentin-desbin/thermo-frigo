@@ -72,61 +72,63 @@
 
     <!-- Header Navigation -->
     <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
             <!-- Logo & Titre -->
-            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('generator')">
-                <div class="w-9 h-9 rounded-xl bg-brand-600 dark:bg-brand-500 flex items-center justify-center text-white shadow-sm">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <div class="flex items-center gap-2 sm:gap-2.5 cursor-pointer shrink-0" onclick="switchTab('generator')">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-brand-600 dark:bg-brand-500 flex items-center justify-center text-white shadow-sm shrink-0">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
                     </svg>
                 </div>
-                <div>
-                    <h1 class="font-bold text-base sm:text-lg tracking-tight leading-none text-slate-900 dark:text-white flex items-center gap-1.5">
-                        ThermoFrigo <span class="text-xs font-semibold px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 dark:bg-brand-900/60 dark:text-brand-300">TM7</span>
+                <div class="min-w-0">
+                    <h1 class="font-bold text-sm sm:text-lg tracking-tight leading-none text-slate-900 dark:text-white flex items-center gap-1 sm:gap-1.5">
+                        <span class="hidden xs:inline sm:inline">ThermoFrigo</span>
+                        <span class="xs:hidden sm:hidden">TF</span>
+                        <span class="text-[10px] sm:text-xs font-semibold px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 dark:bg-brand-900/60 dark:text-brand-300">TM7</span>
                     </h1>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Anti-gaspi &amp; Passerelle Cookidoo</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden md:block">Anti-gaspi &amp; Passerelle Cookidoo</p>
                 </div>
             </div>
 
             <!-- Navigation Onglets + Actions -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <nav class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-                    <button id="tab-btn-generator" onclick="switchTab('generator')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-sm">
-                        Mon Frigo
+            <div class="flex items-center gap-1 sm:gap-2 min-w-0">
+                <nav class="flex bg-slate-100 dark:bg-slate-800 p-0.5 sm:p-1 rounded-xl shrink-0">
+                    <button id="tab-btn-generator" onclick="switchTab('generator')" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition-all bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-sm whitespace-nowrap">
+                        Frigo
                     </button>
-                    <button id="tab-btn-saved" onclick="switchTab('saved')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5">
-                        Sauvegardées
+                    <button id="tab-btn-saved" onclick="switchTab('saved')" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 whitespace-nowrap">
+                        <span>Sauvés</span>
                         <span id="saved-count-badge" class="px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-brand-600 text-white hidden">0</span>
                     </button>
                 </nav>
 
                 <!-- Bouton Installer l'App (PWA / Signet) -->
-                <button id="install-pwa-btn" onclick="triggerPwaInstall()" title="Installer l'application sur votre écran d'accueil" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 hover:bg-brand-100 dark:hover:bg-brand-900/70 text-xs font-semibold transition-colors">
-                    <span>📲</span>
-                    <span class="hidden md:inline">Installer l'app</span>
+                <button id="install-pwa-btn" onclick="triggerPwaInstall()" title="Installer l'application sur votre écran d'accueil" class="hidden inline-flex items-center justify-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 hover:bg-brand-100 dark:hover:bg-brand-900/70 text-xs font-semibold transition-colors shrink-0">
+                    <span class="text-sm leading-none">📲</span>
+                    <span class="hidden lg:inline">Installer l'app</span>
                 </button>
 
                 <!-- Bouton Guide Cookidoo / API -->
-                <button onclick="openModal('modal-bridge-info')" title="Comment connecter au TM7 & Cookidoo" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <button onclick="openModal('modal-bridge-info')" title="Comment connecter au TM7 & Cookidoo" class="p-1.5 sm:p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                 </button>
 
                 <!-- Bouton Clé API (Optionnel pour GitHub Pages externe) -->
-                <button onclick="openModal('modal-api-key')" title="Paramètres API Gemini" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <button onclick="openModal('modal-api-key')" title="Paramètres API Gemini" class="p-1.5 sm:p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative shrink-0">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
                     </svg>
-                    <span id="api-key-indicator" class="w-2 h-2 rounded-full bg-amber-500 absolute top-1.5 right-1.5 hidden"></span>
+                    <span id="api-key-indicator" class="w-2 h-2 rounded-full bg-amber-500 absolute top-1 right-1 hidden"></span>
                 </button>
 
                 <!-- Toggle Thème Clair / Sombre -->
-                <button id="theme-toggle" onclick="toggleTheme()" aria-label="Basculer le thème" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <button id="theme-toggle" onclick="toggleTheme()" aria-label="Basculer le thème" class="p-1.5 sm:p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0">
+                    <svg id="icon-sun" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
-                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg id="icon-moon" class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                     </svg>
                 </button>
@@ -1909,9 +1911,3 @@ Réponds uniquement en JSON valide respectant le schéma demandé.`;
     </script>
 </body>
 </html>
-```
-
-I have updated `index.html` to fix the API errors:
-
-1. **Automatic Model Fallback Chain**: If `gemini-3.5-flash-lite` is unavailable or restricted for a given API key, the app now automatically falls back through `gemini-2.5-flash-lite`, `gemini-3.6-flash`, and `gemini-4-hydrogen`.
-2. **GitHub Pages API Key Guard & Schema Fix**: Added an upfront check when running on `github.io` without a saved Google AI Studio API key (prompting you with the 🔑 dialog instead of sending an empty key) and ensured all `required` fields in the JSON `responseSchema` match the properties strictly.
